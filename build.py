@@ -42,7 +42,7 @@ def page(fn, title, desc, body, hero=""):
 <meta property="og:description" content="{esc(desc)}">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -93,6 +93,59 @@ def imprint_cards():
         f'<div class="card"><span class="soon">{esc(i["status"])}</span><h3>{esc(i["name"])}</h3><p>{esc(i["blurb"])}</p></div>'
         for i in IMPRINTS)
 
+
+# ---- Dispatches: one Markdown file per post in dispatches/ (header block between --- lines) ----
+import re, datetime
+try:
+    import markdown as _md
+except ImportError:
+    _md = None
+
+def load_posts():
+    posts = []
+    for p in sorted((HERE / "dispatches").glob("*.md")):
+        raw = p.read_text(encoding="utf-8").replace("\r\n", "\n")
+        m = re.match(r"^---\n(.*?)\n---\n?(.*)$", raw, re.S)
+        if not m: raise SystemExit(f"{p.name}: missing header block")
+        meta = {}
+        for line in m.group(1).split("\n"):
+            if ": " in line:
+                k, v = line.split(": ", 1)          # split at the FIRST ": " (titles may hold colons)
+                meta[k.strip().lower()] = v.strip()
+        for need in ("title", "byline", "date", "slug"):
+            if not meta.get(need): raise SystemExit(f"{p.name}: header is missing {need}")
+        body = re.sub(r"<[^>]+>", "", m.group(2)).strip()   # no raw HTML in stories
+        meta["body"] = body
+        posts.append(meta)
+    return sorted(posts, key=lambda d: (d["date"], d["slug"]), reverse=True)
+
+def md_to_html(text):
+    if _md: return _md.markdown(text, extensions=["extra", "sane_lists"])
+    return "".join(f"<p>{esc(par)}</p>" for par in re.split(r"\n\s*\n", text) if par.strip())
+
+def pretty_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+def post_page(po):
+    body = (f'<p class="kicker-d"><a href="dispatches.html">&larr; Dispatches</a></p>'
+            f'<h1 class="page">{esc(po["title"])}</h1>'
+            f'<p class="byline">By {esc(po["byline"])} &middot; {esc(pretty_date(po["date"]))}'
+            + (f' &middot; {esc(po["imprint"])}' if po.get("imprint") else "") + '</p>'
+            f'<article class="story">{md_to_html(po["body"])}</article>')
+    h = page("dispatches.html", f'{po["title"]} | The Mimeograph', po.get("summary") or f'A dispatch from The Mimeograph by {po["byline"]}.', body)
+    h = h.replace('<head>', '<head>\n<base href="../">', 1)
+    return h.replace('href="#main"', f'href="dispatches/{po["slug"]}.html#main"', 1)
+
+def dispatch_cards(posts):
+    if not posts:
+        return '<div class="card"><span class="soon">Coming soon</span><h3>First dispatch</h3><p>Nothing here yet. The ink is still wet on the opening sheet.</p></div>'
+    return "".join(
+        f'<div class="card"><h3><a href="dispatches/{esc(po["slug"])}.html">{esc(po["title"])}</a></h3>'
+        f'<p class="byline">{esc(po["byline"])} &middot; {esc(pretty_date(po["date"]))}</p>'
+        + (f'<p>{esc(po["summary"])}</p>' if po.get("summary") else "")
+        + f'<p><a href="dispatches/{esc(po["slug"])}.html">Read the dispatch</a></p></div>' for po in posts)
+
 def build():
     out = {}
 
@@ -133,11 +186,14 @@ def build():
 </div>
 """)
 
+    posts = load_posts()
     out["dispatches.html"] = page("dispatches.html", "Dispatches | The Mimeograph", "News and notes from the house.", f"""
 <p class="kicker-d">Notes from the press room</p><h1 class="page">Dispatches</h1>
 <p class="lead">Short news items, announcements, and transmissions. The house is also its own newsroom.</p>
-<div class="card"><span class="soon">Coming soon</span><h3>First dispatch</h3><p>Nothing here yet. The ink is still wet on the opening sheet.</p></div>
+<div class="grid">{dispatch_cards(posts)}</div>
 """)
+    for po in posts:
+        out[f'dispatches/{po["slug"]}.html'] = post_page(po)
 
     out["reading.html"] = page("reading.html", "Reading | The Mimeograph", "Reviews and recommended reading.", f"""
 <p class="kicker-d">Pass it on</p><h1 class="page">Reading</h1>
@@ -181,5 +237,6 @@ def build():
 
 if __name__ == "__main__":
     for fn, content in build().items():
+        (HERE / fn).parent.mkdir(exist_ok=True)
         (HERE / fn).write_text(content, encoding="utf-8")
         print("wrote", fn)

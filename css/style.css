@@ -120,3 +120,8 @@ html{scroll-padding-top:5rem}
 
 .fam-pic{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;margin:-.2rem 0 1rem;background:var(--ink);border:3px solid var(--ink)}
 .fam-pic img{max-width:78%;max-height:86%;width:auto;height:auto;display:block}
+
+.byline{font:400 .95rem/1.4 var(--type);letter-spacing:.08em;color:var(--purple);margin:.2rem 0 1rem}
+.story{max-width:42rem;font-size:1.15rem;line-height:1.75;margin:1.2rem 0 3rem}
+.story p{margin:0 0 1.1rem}
+.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{color:var(--red)}
