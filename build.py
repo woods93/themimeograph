@@ -43,7 +43,7 @@ def page(fn, title, desc, body, hero=""):
 <meta property="og:description" content="{esc(desc)}">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -129,6 +129,9 @@ def pretty_date(iso):
     d = datetime.date.fromisoformat(iso)
     return f"{d.strftime('%B')} {d.day}, {d.year}"
 
+def dsp(h):
+    return h.replace("<body>", '<body class="dsp">', 1)
+
 def post_page(po):
     body = (f'<p class="kicker-d"><a class="backlink" href="dispatches.html">&larr; All Dispatches</a></p>'
             f'<h1 class="page">{esc(po["title"])}</h1>'
@@ -136,6 +139,7 @@ def post_page(po):
             + (f' &middot; {esc(po["imprint"])}' if po.get("imprint") else "") + '</p>'
             f'<article class="story">{md_to_html(po["body"])}</article>')
     h = page("dispatches.html", f'{po["title"]} | The Mimeograph', po.get("summary") or f'A dispatch from The Mimeograph by {po["byline"]}.', body)
+    h = h.replace('<body>', '<body class="dsp">', 1)
     h = h.replace('<head>', '<head>\n<base href="../">', 1)
     return h.replace('href="#main"', f'href="dispatches/{po["slug"]}.html#main"', 1)
 
@@ -211,11 +215,11 @@ def build():
 """)
 
     posts = load_posts()
-    out["dispatches.html"] = page("dispatches.html", "Dispatches | The Mimeograph", "News and notes from the house.", f"""
+    out["dispatches.html"] = dsp(page("dispatches.html", "Dispatches | The Mimeograph", "News and notes from the house.", f"""
 <p class="kicker-d">Notes from the press room</p><h1 class="page">Dispatches</h1>
 <p class="lead">Short news items, announcements, and transmissions. The house is also its own newsroom.</p>
 <div class="grid">{dispatch_cards(posts)}</div>
-""")
+"""))
     for po in posts:
         out[f'dispatches/{po["slug"]}.html'] = post_page(po)
 
