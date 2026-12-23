@@ -113,3 +113,7 @@ footer.site b{font-family:var(--head);font-weight:400;letter-spacing:.1em;text-t
 .js nav a[aria-current=page]{color:var(--pink);border-bottom-color:var(--pink)}
 @media (max-width:640px){.js nav ul{grid-template-columns:1fr}}
 .js header.site .wrap{flex-wrap:nowrap}@media (max-width:400px){.js .brand{font-size:1.5rem}.js .brand img{width:36px;height:36px}}
+/* pinned header */
+header.site{position:sticky;top:0;z-index:30}
+.js header.site{position:sticky}
+html{scroll-padding-top:5rem}
