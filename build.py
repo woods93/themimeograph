@@ -42,13 +42,14 @@ def page(fn, title, desc, body, hero=""):
 <meta property="og:description" content="{esc(desc)}">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html"><img src="img/mark.svg" alt=""><span>The Mimeograph</span></a>
-<nav aria-label="Main"><ul>{items}</ul></nav>
+<button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" hidden><span class="bars" aria-hidden="true"></span><span>Menu</span></button>
+<nav id="site-nav" aria-label="Main"><ul>{items}</ul></nav>
 </div></header>
 {hero}<main id="main"><div class="wrap">
 {body}
@@ -57,6 +58,15 @@ def page(fn, title, desc, body, hero=""):
 <b>The Mimeograph</b> &middot; a house for subverted voices &middot; many imprints, one stencil.<br>
 Run on a hand-cranked budget. Print this site, copy it, pass it on.
 </div></footer>
+<script>
+(function(){{var d=document,h=d.documentElement,btn=d.getElementById('menu-btn'),nav=d.getElementById('site-nav');if(!btn||!nav)return;
+h.classList.add('js');btn.hidden=false;
+function set(o){{btn.setAttribute('aria-expanded',o);h.classList.toggle('menu-open',o)}}
+btn.addEventListener('click',function(){{set(btn.getAttribute('aria-expanded')!=='true')}});
+d.addEventListener('keydown',function(e){{if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){{set(false);btn.focus()}}}});
+d.addEventListener('click',function(e){{if(!nav.contains(e.target)&&!btn.contains(e.target))set(false)}});
+}})();
+</script>
 </body>
 </html>
 """

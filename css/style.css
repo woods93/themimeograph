@@ -97,3 +97,19 @@ footer.site b{font-family:var(--head);font-weight:400;letter-spacing:.1em;text-t
   .brand{font-size:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* collapsible menu (progressive: nav shows plainly without JS) */
+.menu-btn{display:none}
+.js .menu-btn{display:inline-flex;align-items:center;gap:.6rem;background:none;border:2px solid var(--paper);color:var(--paper);font:400 1rem/1 var(--type);letter-spacing:.12em;text-transform:uppercase;padding:.55rem .9rem;cursor:pointer}
+.js .menu-btn:hover,.js .menu-btn:focus-visible{border-color:var(--pink);color:var(--pink);outline:none}
+.menu-btn .bars{width:20px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;transition:box-shadow .2s,transform .2s}
+.menu-open .menu-btn .bars{box-shadow:none;transform:rotate(45deg)}
+.menu-open .menu-btn .bars::after{content:"";display:block;width:20px;height:2px;background:currentColor;transform:rotate(-90deg)}
+.js header.site{position:relative}
+.js header.site nav{display:none;position:absolute;left:0;right:0;top:100%;z-index:20;background:var(--ink);border-bottom:4px solid var(--red);box-shadow:0 14px 24px rgba(0,0,0,.35)}
+.js.menu-open header.site nav{display:block}
+.js nav ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2rem;max-width:var(--wrap-max,64rem);margin:0 auto;padding:1.2rem 1.25rem 1.6rem}
+.js nav a{display:block;font:400 1.7rem/1 var(--head);letter-spacing:.06em;padding:.7rem 0;border-bottom:1px solid #3a3330}
+.js nav a[aria-current=page]{color:var(--pink);border-bottom-color:var(--pink)}
+@media (max-width:640px){.js nav ul{grid-template-columns:1fr}}
+.js header.site .wrap{flex-wrap:nowrap}@media (max-width:400px){.js .brand{font-size:1.5rem}.js .brand img{width:36px;height:36px}}
