@@ -17,7 +17,7 @@ Some people collect baseball cards. I collect facts. Here's one: Joe Harding sta
 
 No country ham in his bones. I checked.
 
-I set the Holga on the copier glass and shoot the page with no flash, the way you'd shoot a headstone. Light leak down the left side. Gook bokeh, I bet. Good. Let it look like what it is.
+I set the Holga on the copier glass and shoot the page with no flash, the way you'd shoot a headstone. Light leak down the left side. Gauzy bokeh, I bet. Good. Let it look like what it is.
 
 Outside, the Ohio river is the color of a nicotine stain, and crawling up the unseen side of the flood wall.  And I think that’s the smoke from a Hardee's grill drifting across the parking lot. Smoked ham, biscuits, gravy.
 
