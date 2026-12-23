@@ -43,7 +43,7 @@ def page(fn, title, desc, body, hero=""):
 <meta property="og:description" content="{esc(desc)}">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -130,7 +130,7 @@ def pretty_date(iso):
     return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 def dsp(h):
-    return h.replace("<body>", '<body class="dsp">', 1)
+    return h
 
 def post_page(po):
     body = (f'<p class="kicker-d"><a class="backlink" href="dispatches.html">&larr; All Dispatches</a></p>'
@@ -139,7 +139,6 @@ def post_page(po):
             + (f' &middot; {esc(po["imprint"])}' if po.get("imprint") else "") + '</p>'
             f'<article class="story">{md_to_html(po["body"])}</article>')
     h = page("dispatches.html", f'{po["title"]} | The Mimeograph', po.get("summary") or f'A dispatch from The Mimeograph by {po["byline"]}.', body)
-    h = h.replace('<body>', '<body class="dsp">', 1)
     h = h.replace('<head>', '<head>\n<base href="../">', 1)
     return h.replace('href="#main"', f'href="dispatches/{po["slug"]}.html#main"', 1)
 
