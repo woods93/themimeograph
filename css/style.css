@@ -117,3 +117,6 @@ footer.site b{font-family:var(--head);font-weight:400;letter-spacing:.1em;text-t
 header.site{position:sticky;top:0;z-index:30}
 .js header.site{position:sticky}
 html{scroll-padding-top:5rem}
+
+.fam-pic{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;margin:-.2rem 0 1rem;background:var(--ink);border:3px solid var(--ink)}
+.fam-pic img{max-width:78%;max-height:86%;width:auto;height:auto;display:block}

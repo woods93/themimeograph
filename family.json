@@ -3,18 +3,21 @@
     "id": "scientifiction-institute",
     "name": "The Scientifiction Institute",
     "url": "https://scientifiction.institute/",
-    "blurb": "The academic and investigative organ of the family: scientifiction, gnostic texts, the library, and the home of JoJo."
+    "blurb": "The academic and investigative organ of the family: scientifiction, gnostic texts, the library, and the home of JoJo.",
+    "image": "img/family/si.png"
   },
   {
     "id": "radio-free-sloth",
     "name": "Radio Free Sloth",
     "url": "https://radiofreesloth.com/",
-    "blurb": "The podcast, YouTube channel and reference site covering a few strange things, broadcast slowly by sloth."
+    "blurb": "The podcast, YouTube channel and reference site covering a few strange things, broadcast slowly by sloth.",
+    "image": "img/family/rfs.png"
   },
   {
     "id": "aramchek",
     "name": "Aramchek Records",
     "url": "https://aramchek.com/",
-    "blurb": "The label, named for the underground broadcaster in Philip K. Dick's Radio Free Albemuth. Aramchek Press, its imprint, lives here at The Mimeograph."
+    "blurb": "The label, named for the underground broadcaster in Philip K. Dick's Radio Free Albemuth. Aramchek Press, its imprint, lives here at The Mimeograph.",
+    "image": "img/family/aramchek.png"
   }
 ]

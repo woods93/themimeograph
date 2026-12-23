@@ -42,7 +42,7 @@ def page(fn, title, desc, body, hero=""):
 <meta property="og:description" content="{esc(desc)}">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -165,7 +165,7 @@ def build():
 
     fam = json.load(open(HERE / "family.json"))
     cards = "".join(
-        f'<div class="card"><h3>{esc(f["name"])}</h3><p>{esc(f["blurb"])}</p><p><a href="{esc(f["url"])}" rel="noopener">Visit {esc(f["name"])}</a></p></div>'
+        f'<div class="card fam"><a class="fam-pic" href="{esc(f["url"])}" rel="noopener"><img src="{esc(f["image"])}" alt="{esc(f["name"])}" loading="lazy"></a><h3>{esc(f["name"])}</h3><p>{esc(f["blurb"])}</p><p><a href="{esc(f["url"])}" rel="noopener">Visit {esc(f["name"])}</a></p></div>'
         for f in fam)
     out["family.html"] = page("family.html", "Family | The Mimeograph", "The Scientifiction Institute family of sites.",
         f'<p class="kicker-d">The rest of the print shop</p><h1 class="page">Family</h1><p class="lead">The rest of the Scientifiction Institute family. The Mimeograph is one of its presses.</p><div class="grid">{cards}</div>')
