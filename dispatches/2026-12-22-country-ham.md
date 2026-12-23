@@ -3,6 +3,8 @@ title: Country Ham
 byline: Steve Woods
 date: 2026-12-22
 slug: country-ham
+summary: In the Paducah Public Library copy room, a 1981 report waves off a plant worker's illness with a line about his diet. The piece sets that line against what the worker's own records show.
+quilt: workers
 ---
 
 The copy room at the Paducah Public Library smells like toner, wet umbrellas and somebody's Brut cologne. I feed the machine a quarter. It feeds me back 1981.

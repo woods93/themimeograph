@@ -132,6 +132,21 @@ def pretty_date(iso):
 def dsp(h):
     return h
 
+def feed_xml(posts):
+    """RSS for dispatches. A post header line like `quilt: workers` tags it for Atomic Quilt's feed."""
+    from email.utils import format_datetime
+    base = "https://themimeograph.com/"
+    items = ""
+    for po in posts:
+        when = datetime.datetime.fromisoformat(po["date"]).replace(hour=12, tzinfo=datetime.timezone.utc)
+        desc = po.get("summary") or re.sub(r"\s+", " ", po["body"])[:240]
+        cat = f'<category>quilt:{esc(po["quilt"])}</category>' if po.get("quilt") else ""
+        items += (f'<item><title>{esc(po["title"])}</title><link>{base}dispatches/{esc(po["slug"])}.html</link>'
+                  f'<guid>{base}dispatches/{esc(po["slug"])}.html</guid><pubDate>{format_datetime(when)}</pubDate>'
+                  f'<description>{esc(desc)}</description>{cat}</item>')
+    return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>The Mimeograph: Dispatches</title>'
+            f'<link>{base}dispatches.html</link><description>News and notes from the house.</description>{items}</channel></rss>')
+
 def post_page(po):
     body = (f'<p class="kicker-d"><a class="backlink" href="dispatches.html">&larr; All Dispatches</a></p>'
             f'<h1 class="page">{esc(po["title"])}</h1>'
@@ -221,6 +236,7 @@ def build():
 """))
     for po in posts:
         out[f'dispatches/{po["slug"]}.html'] = post_page(po)
+    out["dispatches/feed.xml"] = feed_xml(posts)
 
     out["reading.html"] = page("reading.html", "Reading | The Mimeograph", "Reviews and recommended reading.", f"""
 <p class="kicker-d">Pass it on</p><h1 class="page">Reading</h1>
