@@ -4,7 +4,7 @@
 @font-face{font-family:"Libre Caslon Text";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/caslon-400i.woff2) format("woff2")}
 @font-face{font-family:"Libre Caslon Text";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/caslon-700.woff2) format("woff2")}
 
-:root{color-scheme:light;
+:root{color-scheme:light dark;
   --paper:#efe7d4; --paper2:#e6dcc2; --ink:#15110f; --ink2:#2a2220;
   --red:#c8262c; --purple:#5a2d82; --pink:#ff5fa8; --muted:#5b4f47;
   --head:"Anton","Impact","Arial Narrow",sans-serif;
