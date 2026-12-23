@@ -157,8 +157,8 @@ def build():
     cards = "".join(
         f'<div class="card"><h3>{esc(f["name"])}</h3><p>{esc(f["blurb"])}</p><p><a href="{esc(f["url"])}" rel="noopener">Visit {esc(f["name"])}</a></p></div>'
         for f in fam)
-    out["family.html"] = page("family.html", "Family | The Mimeograph", "Sister sites and friends of the house.",
-        f'<p class="kicker-d">The rest of the print shop</p><h1 class="page">Family</h1><p class="lead">Sister sites, artists, and friends of the house.</p><div class="grid">{cards}</div>')
+    out["family.html"] = page("family.html", "Family | The Mimeograph", "The Scientifiction Institute family of sites.",
+        f'<p class="kicker-d">The rest of the print shop</p><h1 class="page">Family</h1><p class="lead">The rest of the Scientifiction Institute family. The Mimeograph is one of its presses.</p><div class="grid">{cards}</div>')
 
     out["about.html"] = page("about.html", "About | The Mimeograph", "About the house.", f"""
 <p class="kicker-d">Who runs the machine</p><h1 class="page">About</h1>
