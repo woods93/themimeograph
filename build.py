@@ -36,13 +36,14 @@ def page(fn, title, desc, body, hero=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -129,7 +130,7 @@ def pretty_date(iso):
     return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 def post_page(po):
-    body = (f'<p class="kicker-d"><a href="dispatches.html">&larr; Dispatches</a></p>'
+    body = (f'<p class="kicker-d"><a class="backlink" href="dispatches.html">&larr; All Dispatches</a></p>'
             f'<h1 class="page">{esc(po["title"])}</h1>'
             f'<p class="byline">By {esc(po["byline"])} &middot; {esc(pretty_date(po["date"]))}'
             + (f' &middot; {esc(po["imprint"])}' if po.get("imprint") else "") + '</p>'
