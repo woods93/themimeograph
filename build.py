@@ -42,7 +42,7 @@ def page(fn, title, desc, body, hero=""):
 <meta property="og:description" content="{esc(desc)}">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -137,14 +137,36 @@ def post_page(po):
     h = h.replace('<head>', '<head>\n<base href="../">', 1)
     return h.replace('href="#main"', f'href="dispatches/{po["slug"]}.html#main"', 1)
 
+def excerpt_html(body, limit=420):
+    """First ~limit characters of the story as paragraphs; returns (html, was_cut)."""
+    paras = [re.sub(r"\s+", " ", re.sub(r"[#>*_`]", "", p)).strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
+    out, used, cut = [], 0, False
+    for k, p in enumerate(paras):
+        room = limit - used
+        if room <= 0: cut = True; break
+        if len(p) > room:
+            p = p[:room].rsplit(" ", 1)[0].rstrip(" ,;:-") + "\u2026"; cut = True
+            out.append(p); break
+        out.append(p); used += len(p)
+        if k < len(paras) - 1 and used >= limit: cut = True; break
+    else:
+        pass
+    if len(out) < len(paras): cut = True
+    return "".join(f"<p>{esc(p)}</p>" for p in out), cut
+
 def dispatch_cards(posts):
     if not posts:
         return '<div class="card"><span class="soon">Coming soon</span><h3>First dispatch</h3><p>Nothing here yet. The ink is still wet on the opening sheet.</p></div>'
-    return "".join(
-        f'<div class="card"><h3><a href="dispatches/{esc(po["slug"])}.html">{esc(po["title"])}</a></h3>'
-        f'<p class="byline">{esc(po["byline"])} &middot; {esc(pretty_date(po["date"]))}</p>'
-        + (f'<p>{esc(po["summary"])}</p>' if po.get("summary") else "")
-        + f'<p><a href="dispatches/{esc(po["slug"])}.html">Read the dispatch</a></p></div>' for po in posts)
+    cards = []
+    for po in posts:
+        url = f'dispatches/{esc(po["slug"])}.html'
+        ex, cut = excerpt_html(po["body"])
+        cards.append(
+            f'<div class="card dispatch"><h3><a href="{url}">{esc(po["title"])}</a></h3>'
+            f'<p class="byline">{esc(po["byline"])} &middot; {esc(pretty_date(po["date"]))}</p>'
+            f'<div class="excerpt{" cut" if cut else ""}">{ex}</div>'
+            f'<p class="more"><a href="{url}">Continue reading &rarr;</a></p></div>')
+    return "".join(cards)
 
 def build():
     out = {}

@@ -125,3 +125,9 @@ html{scroll-padding-top:5rem}
 .story{max-width:42rem;font-size:1.15rem;line-height:1.75;margin:1.2rem 0 3rem}
 .story p{margin:0 0 1.1rem}
 .card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{color:var(--red)}
+
+.dispatch .excerpt{position:relative;margin:.2rem 0 0}
+.dispatch .excerpt p{margin:.4rem 0 0}
+.dispatch .excerpt.cut{max-height:11.5rem;overflow:hidden}
+.dispatch .excerpt.cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5.5rem;background:linear-gradient(to bottom,rgba(230,220,194,0),var(--paper2) 85%);pointer-events:none}
+.dispatch .more{margin:.6rem 0 0;font:400 .95rem/1.2 var(--type);letter-spacing:.1em;text-transform:uppercase}
